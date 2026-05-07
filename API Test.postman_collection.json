@@ -8,7 +8,837 @@
   },
   "item": [
     {
+      "name": "Account",{
+  "info": {
+    "_postman_id": "c4f5a34b-49c3-4e12-acb3-8723f23f3eca",
+    "name": "API Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54175950",
+    "_collection_link": "https://go.postman.co/collection/54175950-c4f5a34b-49c3-4e12-acb3-8723f23f3eca?source=collection_link"
+  },
+  "item": [
+    {
       "name": "Account",
+      "item": [
+        {
+          "name": "Create Account - Valid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User created successfully\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Success message is correct\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message.toLowerCase()).to.include(\"created\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text",
+                  "uuid": "08c4da89-f7a0-45cc-bf7a-93f509e6c211"
+                },
+                {
+                  "key": "name",
+                  "value": "Bassem",
+                  "type": "text",
+                  "uuid": "08395b83-e73a-4d21-b90e-3ce6f996a967"
+                },
+                {
+                  "key": "email",
+                  "value": "basembahar150@gmail.com",
+                  "type": "text",
+                  "uuid": "1b9f0b78-4791-46dc-b611-cd721c0ebb8d"
+                },
+                {
+                  "key": "password",
+                  "value": "Beso12345",
+                  "type": "text",
+                  "uuid": "e84bc942-1542-427b-ac75-020ec5cb9ba8"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text",
+                  "uuid": "8d98a0c9-9b28-4fa5-b530-cbb1b3cd82dd"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "10",
+                  "type": "text",
+                  "uuid": "d8f373e3-7dc6-42b1-a837-c5a9354e9241"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1993",
+                  "type": "text",
+                  "uuid": "edcc8b8d-0971-40ed-978c-cfe0897bf4d7"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Bassem",
+                  "type": "text",
+                  "uuid": "ce075972-849a-44df-b5af-d2b7fb80408a"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Bahr",
+                  "type": "text",
+                  "uuid": "333628ed-ab01-4754-b18c-5fd0030092a5"
+                },
+                {
+                  "key": "company",
+                  "value": "MakePlace",
+                  "type": "text",
+                  "uuid": "b1f737f3-498d-4637-aaac-70dabd688170"
+                },
+                {
+                  "key": "address1",
+                  "value": "10 st ahmed mohamed",
+                  "type": "text",
+                  "uuid": "025f86fd-9d4c-4d79-ac19-ced950e7686d"
+                },
+                {
+                  "key": "address2",
+                  "value": "11 st ahmed mohamed",
+                  "type": "text",
+                  "uuid": "b5ae067b-f9d8-4735-85ca-8488264fd899"
+                },
+                {
+                  "key": "country",
+                  "value": "United States",
+                  "type": "text",
+                  "uuid": "2d3e2f9b-949a-4a24-8849-4f863c6fdfec"
+                },
+                {
+                  "key": "state",
+                  "value": "California",
+                  "type": "text",
+                  "uuid": "16b05ca0-05a6-4826-afdc-4a449e35b380"
+                },
+                {
+                  "key": "city",
+                  "value": "San Francisco",
+                  "type": "text",
+                  "uuid": "fee0a422-7ddc-4501-9adc-6960375ca8ee"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "123456",
+                  "type": "text",
+                  "uuid": "f380f9b0-f9e8-404e-b914-d581de086159"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "01012345678",
+                  "type": "text",
+                  "uuid": "c7299485-a504-450c-a2b0-b7785627fa5d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/createAccount",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ]
+            },
+            "description": "Purpose:  \nCreate a new user account using valid data.\n\nTest Scenario:  \nVerify that the system allows account creation with valid input data.\n\nExpected Result:\n\n- **The API should create the user successfully.**\n    \n- **Response should contain responseCode 201 and success message.**\n    \n\nActual Result:\n\n- **responseCode: 201**\n    \n- **message: User created!**\n    \n\nStatus:  \n**Pass**"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Account - Existing Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Duplicate email is rejected\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message contains exist\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message.toLowerCase()).to.include(\"exist\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text",
+                  "uuid": "08c4da89-f7a0-45cc-bf7a-93f509e6c211"
+                },
+                {
+                  "key": "name",
+                  "value": "Mohamed",
+                  "type": "text",
+                  "uuid": "08395b83-e73a-4d21-b90e-3ce6f996a967"
+                },
+                {
+                  "key": "email",
+                  "value": "basembahar150@gmail.com",
+                  "type": "text",
+                  "uuid": "1b9f0b78-4791-46dc-b611-cd721c0ebb8d"
+                },
+                {
+                  "key": "password",
+                  "value": "Mo@12345",
+                  "type": "text",
+                  "uuid": "e84bc942-1542-427b-ac75-020ec5cb9ba8"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "11",
+                  "type": "text",
+                  "uuid": "8d98a0c9-9b28-4fa5-b530-cbb1b3cd82dd"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "11",
+                  "type": "text",
+                  "uuid": "d8f373e3-7dc6-42b1-a837-c5a9354e9241"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1993",
+                  "type": "text",
+                  "uuid": "edcc8b8d-0971-40ed-978c-cfe0897bf4d7"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Mohamed",
+                  "type": "text",
+                  "uuid": "ce075972-849a-44df-b5af-d2b7fb80408a"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Bahr",
+                  "type": "text",
+                  "uuid": "333628ed-ab01-4754-b18c-5fd0030092a5"
+                },
+                {
+                  "key": "company",
+                  "value": "Machinfy",
+                  "type": "text",
+                  "uuid": "b1f737f3-498d-4637-aaac-70dabd688170"
+                },
+                {
+                  "key": "address1",
+                  "value": "10 st ahmed mohamed",
+                  "type": "text",
+                  "uuid": "025f86fd-9d4c-4d79-ac19-ced950e7686d"
+                },
+                {
+                  "key": "address2",
+                  "value": "11 st ahmed mohamed",
+                  "type": "text",
+                  "uuid": "b5ae067b-f9d8-4735-85ca-8488264fd899"
+                },
+                {
+                  "key": "country",
+                  "value": "United States",
+                  "type": "text",
+                  "uuid": "2d3e2f9b-949a-4a24-8849-4f863c6fdfec"
+                },
+                {
+                  "key": "state",
+                  "value": "California",
+                  "type": "text",
+                  "uuid": "16b05ca0-05a6-4826-afdc-4a449e35b380"
+                },
+                {
+                  "key": "city",
+                  "value": "San Francisco",
+                  "type": "text",
+                  "uuid": "fee0a422-7ddc-4501-9adc-6960375ca8ee"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "123456",
+                  "type": "text",
+                  "uuid": "f380f9b0-f9e8-404e-b914-d581de086159"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "01012345678",
+                  "type": "text",
+                  "uuid": "c7299485-a504-450c-a2b0-b7785627fa5d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/createAccount?",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": null
+                }
+              ]
+            },
+            "description": "Purpose:  \nValidate system behavior when creating an account with an already existing email.\n\nTest Scenario:  \nVerify that the system rejects duplicate email registration.\n\nExpected Result:\n\n- The system should not allow account creation.\n    \n- Response should contain an error message indicating the email already exists.\n    \n\nActual Result:\n\n- **responseCode: 400**\n    \n- **message: Email already exists**\n    \n\nStatus:  \n**Pass**"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Account - Invalid Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Invalid email should not create account\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.responseCode).to.not.eql(201);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text",
+                  "uuid": "08c4da89-f7a0-45cc-bf7a-93f509e6c211"
+                },
+                {
+                  "key": "name",
+                  "value": "Mohamed",
+                  "type": "text",
+                  "uuid": "08395b83-e73a-4d21-b90e-3ce6f996a967"
+                },
+                {
+                  "key": "email",
+                  "value": "--#$)(><)!@",
+                  "type": "text",
+                  "uuid": "1b9f0b78-4791-46dc-b611-cd721c0ebb8d"
+                },
+                {
+                  "key": "password",
+                  "value": "Mo@12345",
+                  "type": "text",
+                  "uuid": "e84bc942-1542-427b-ac75-020ec5cb9ba8"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "11",
+                  "type": "text",
+                  "uuid": "8d98a0c9-9b28-4fa5-b530-cbb1b3cd82dd"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "11",
+                  "type": "text",
+                  "uuid": "d8f373e3-7dc6-42b1-a837-c5a9354e9241"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1993",
+                  "type": "text",
+                  "uuid": "edcc8b8d-0971-40ed-978c-cfe0897bf4d7"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Mohamed",
+                  "type": "text",
+                  "uuid": "ce075972-849a-44df-b5af-d2b7fb80408a"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Bahr",
+                  "type": "text",
+                  "uuid": "333628ed-ab01-4754-b18c-5fd0030092a5"
+                },
+                {
+                  "key": "company",
+                  "value": "Machinfy",
+                  "type": "text",
+                  "uuid": "b1f737f3-498d-4637-aaac-70dabd688170"
+                },
+                {
+                  "key": "address1",
+                  "value": "10 st ahmed mohamed",
+                  "type": "text",
+                  "uuid": "025f86fd-9d4c-4d79-ac19-ced950e7686d"
+                },
+                {
+                  "key": "address2",
+                  "value": "11 st ahmed mohamed",
+                  "type": "text",
+                  "uuid": "b5ae067b-f9d8-4735-85ca-8488264fd899"
+                },
+                {
+                  "key": "country",
+                  "value": "United States",
+                  "type": "text",
+                  "uuid": "2d3e2f9b-949a-4a24-8849-4f863c6fdfec"
+                },
+                {
+                  "key": "state",
+                  "value": "California",
+                  "type": "text",
+                  "uuid": "16b05ca0-05a6-4826-afdc-4a449e35b380"
+                },
+                {
+                  "key": "city",
+                  "value": "San Francisco",
+                  "type": "text",
+                  "uuid": "fee0a422-7ddc-4501-9adc-6960375ca8ee"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "123456",
+                  "type": "text",
+                  "uuid": "f380f9b0-f9e8-404e-b914-d581de086159"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "01012345678",
+                  "type": "text",
+                  "uuid": "c7299485-a504-450c-a2b0-b7785627fa5d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/createAccount?",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": null
+                }
+              ]
+            },
+            "description": "Purpose:  \nValidate system behavior when creating an account using an invalid email format.\n\nTest Scenario:  \nVerify that the system rejects invalid email formats during account creation.\n\nExpected Result:\n\n- The system should reject invalid email input.\n    \n- The account should not be created.\n    \n\nActual Result:\n\n- **The system accepted the invalid email format.**\n    \n- **The account was created successfully.  \n    responseCode: 201**\n    \n\nStatus:  \n**Fail**"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Business response code is 200\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Account deleted successfully\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"Account deleted!\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "basembahar6@gmail.com",
+                  "type": "text",
+                  "uuid": "cf8807ae-2d8e-4385-9607-fc3944870b57"
+                },
+                {
+                  "key": "password",
+                  "value": "Beso12345",
+                  "type": "text",
+                  "uuid": "d25c6ace-d8c3-4e45-bf91-b5562b4f0dfc"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/deleteAccount",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "deleteAccount"
+              ]
+            },
+            "description": "Purpose:  \nDelete an existing user account from the system.\n\nTest Scenario:  \nVerify that the system allows deleting an account using valid email and password.\n\nExpected Result:\n\n- The API should delete the account successfully.\n    \n- Response should contain responseCode 200 and message \"Account deleted!\".\n    \n\nActual Result:\n\n**the actual response = 200**\n\nStatus:\n\n- **Update based on actual result.**"
+          },
+          "response": []
+        },
+        {
+          "name": "Valid - Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User exists successfully\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Message confirms login\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message.toLowerCase()).to.include(\"exists\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "basembahar6@gmail.com",
+                  "type": "text",
+                  "uuid": "79441a15-53f9-4009-bf05-87c5da0e1dc2"
+                },
+                {
+                  "key": "password",
+                  "value": "Beso12345",
+                  "type": "text",
+                  "uuid": "f25e84d6-b551-49b3-b0d1-43e83e46a967"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/verifyLogin",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "Purpose:  \nVerify login functionality using valid user credentials.\n\nTest Scenario:  \nVerify that the system allows login with correct email and password.\n\nExpected Result:\n\n- The API should confirm that the user exists.\n    \n\nActual Result:\n\n- **responseCode: 200**\n    \n- **message: User exists!**\n    \n\nStatus:  \n**Pass**"
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid-Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Invalid login returns business code 404\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Message confirms user not found\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"User not found!\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "sdkjhdkjhq@test.com",
+                  "type": "text",
+                  "uuid": "0e6cb455-610c-47a5-8dbd-f8f879f1d05f"
+                },
+                {
+                  "key": "password",
+                  "value": "wqdhqwk13248",
+                  "type": "text",
+                  "uuid": "2dc64b7c-e662-4452-a553-05eb060969e2"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://automationexercise.com/api/verifyLogin",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "Purpose:  \nValidate system behavior when logging in with invalid credentials.\n\nTest Scenario:  \nVerify that the system rejects login when incorrect email or password is provided.\n\nExpected Result:\n\n- The API should not authenticate the user.\n    \n- Response should contain responseCode 404 and message \"User not found!\".\n    \n\nActual Result:\n\n- actual response = 404\n    \n\nStatus:\n\n- Update based on actual result."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response contains products\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData).to.have.property(\"products\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products list is not empty\", function () {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.products.length).to.be.above(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationexercise.com/api/productsList",
+              "protocol": "https",
+              "host": [
+                "automationexercise",
+                "com"
+              ],
+              "path": [
+                "api",
+                "productsList"
+              ]
+            },
+            "description": "Purpose:  \nRetrieve all available products from the system.\n\nTest Scenario:  \nVerify that the system returns the list of all products successfully.\n\nExpected Result:\n\n- The API should return status code 200.\n    \n- The response should contain a list of products.\n    \n\nActual Result:\n\n- **Status code returned: 200**\n    \n- **Products list was returned successfully.**\n    \n\nStatus:  \n**Pass**"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Search-Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Missing search parameter returns business code 400\", function () {\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.responseCode).to.eql(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Message mentions missing search_product parameter\", function () {\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.message).to.include(\"search_product parameter is missing\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": []
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/searchProduct",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "searchProduct"
+          ]
+        },
+        "description": "Purpose:  \nValidate system behavior when search_product parameter is missing.\n\nTest Scenario:  \nVerify that the system handles empty search input correctly.\n\nExpected Result:\n\n- The API should return responseCode 400.\n    \n- The response should indicate that search_product parameter is missing.\n    \n\nActual Result:\n\n- the actual response = 400\n    \n\nStatus:\n\n- Update based on actual result."
+      },
+      "response": []
+    },
+    {
+      "name": "Search-Product Invalid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains products field\", function () {\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"products\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Products field is an array\", function () {\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.products).to.be.an(\"array\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "search_product",
+              "value": "asfxhghsd123xyz",
+              "type": "text",
+              "uuid": "8d9a747c-d7ab-4230-9a63-84239d47d3cd"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/searchProduct?=",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "searchProduct"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": ""
+            }
+          ]
+        },
+        "description": "Purpose:  \nValidate system behavior when searching with a non-existing product keyword.\n\nTest Scenario:  \nVerify that the API handles invalid search input and returns a proper response.\n\nExpected Result:\n\n- The API should return a valid response.\n    \n- The response should contain the products field, even if no matching products are found.\n    \n\nActual Result:\n\n- Write the actual response returned by the API.\n    \n\nStatus:\n\n- Update based on actual result."
+      },
+      "response": []
+    }
+  ]
+}
       "item": [
         {
           "name": "Create Account - Valid",
